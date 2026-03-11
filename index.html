@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Convertisseur MAD → EUR</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f2f2f2;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+text-align:center;
+width:320px;
+}
+
+input{
+padding:10px;
+width:90%;
+margin-top:10px;
+font-size:16px;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+font-size:16px;
+background:#2c7be5;
+border:none;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+.result{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Convertisseur MAD → €</h2>
+<p>Taux : 1€ = 10.85 MAD</p>
+
+<input id="mad" type="number" placeholder="Montant en Dirhams">
+
+<button onclick="convertir()">Convertir</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function convertir(){
+
+const taux = 10.85
+const commission = 1.015
+
+let mad = parseFloat(document.getElementById("mad").value)
+
+if(isNaN(mad)){
+document.getElementById("result").innerHTML="Nombre invalide"
+return
+}
+
+let euro = mad / taux
+let final = euro * commission
+
+document.getElementById("result").innerHTML =
+"Résultat : " + final.toFixed(2) + " €"
+
+}
+
+</script>
+
+</body>
+</html>
